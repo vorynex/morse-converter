@@ -1,30 +1,35 @@
 package service
 
 import (
-	"strings"
+    "strings"
 
-	"github.com/Yandex-Practicum/morse-converter/pkg/morse"
+    "github.com/Yandex-Practicum/morse-converter/pkg/morse"
 )
 
 func Process(data string) (string, error) {
-	trimmed := strings.TrimSpace(data)
-	if trimmed == "" {
-		return "", nil
-	}
+    // Удаляем пробелы и переносы строк для проверки
+    trimmed := strings.TrimSpace(data)
+    if trimmed == "" {
+        return "", nil
+    }
 
-	isMorse := true
-	for _, ch := range trimmed {
-		if ch != '.' && ch != '-' && ch != ' ' && ch != '\n' && ch != '\r' && ch != '\t' {
-			isMorse = false
-			break
-		}
-	}
+    // Проверяем, является ли строка кодом Морзе
+    isMorse := true
+    for _, ch := range trimmed {
+        // Разрешенные символы для кода Морзе
+        if ch != '.' && ch != '-' && ch != ' ' && ch != '\n' && ch != '\r' && ch != '\t' {
+            isMorse = false
+            break
+        }
+    }
 
-	if isMorse {
-		result := morse.ToText(trimmed)
-		return result, nil
-	}
+    // Если это код Морзе → конвертируем в текст
+    if isMorse {
+        result := morse.ToText(trimmed)
+        return result, nil
+    }
 
-	result := morse.ToMorse(trimmed)
-	return result, nil
+    // Если это текст → конвертируем в код Морзе
+    result := morse.ToMorse(trimmed)
+    return result, nil
 }
